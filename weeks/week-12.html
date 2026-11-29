@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12 - What I Am Thankful For</title>
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --card-radius: 14px;
+        --chiefs-red: #E31837;
+        --chiefs-gold: #FFB81C;
+        --text-main: #f3f4f6;
+        --text-dim: #9ca3af;
+    }
+
+    body {
+        background-color: transparent;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0.5rem;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+        body {
+            padding: 1.5rem;
+        }
+    }
+
+    .week-title {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        margin-bottom: 0.2rem;
+        color: #ffffff;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px var(--chiefs-red);
+        word-break: break-word;
+    }
+
+    .week-subtitle {
+        color: var(--chiefs-gold);
+        font-size: clamp(0.88rem, 3vw, 1.05rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--chiefs-red);
+        padding-bottom: 0.6rem;
+    }
+
+    @media (min-width: 640px) {
+        .week-subtitle {
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Top Intro / Description Card */
+    .weekly-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.88rem, 2.6vw, 0.95rem);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, rgba(227, 24, 55, 0.15) 0%, rgba(255, 184, 28, 0.08) 100%), rgba(10, 10, 14, 0.95);
+        padding: 0.85rem;
+        border-radius: var(--card-radius);
+        border-left: 5px solid var(--chiefs-gold);
+        border-top: 1px solid rgba(255, 184, 28, 0.3);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    @media (min-width: 640px) {
+        .weekly-overview-card {
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Team Breakdown Cards Grid */
+    .team-analysis-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-grid {
+            gap: 1.75rem;
+        }
+    }
+
+    /* Distinct Textured Dark Card Background */
+    .team-analysis-card {
+        background-color: #121017;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(26, 20, 32, 0.95) 0%, rgba(10, 8, 14, 0.98) 100%);
+        background-size: 16px 16px, 100% 100%;
+        border-radius: var(--card-radius);
+        padding: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+        position: relative;
+        overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-card {
+            padding: 1.25rem;
+        }
+    }
+
+    .team-content-body {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .team-title-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 0.45rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.85rem;
+    }
+
+    @media (min-width: 520px) {
+        .team-title-row {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            gap: 0.75rem;
+        }
+    }
+
+    .team-analysis-title {
+        font-size: clamp(1rem, 4vw, 1.4rem);
+        font-weight: 900;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        text-align: center;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        flex: 1;
+        min-width: 0;
+    }
+
+    @media (min-width: 520px) {
+        .team-analysis-title {
+            text-align: left;
+        }
+    }
+
+    .team-record-badge {
+        font-size: 0.76rem;
+        font-weight: 800;
+        padding: 0.24rem 0.6rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+        .team-record-badge {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.65rem;
+        }
+    }
+
+    /* Copy Paragraph Section */
+    .copy-section {
+        line-height: 1.6;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.85rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    @media (min-width: 640px) {
+        .copy-section {
+            padding: 1rem;
+            border-radius: 10px;
+        }
+    }
+
+    .copy-text {
+        color: var(--text-main);
+        font-size: clamp(0.88rem, 2.5vw, 0.96rem);
+        margin: 0;
+    }
+
+    /* ==========================================================================
+       AMONG US 12-COLOR DISTINCT PALETTE
+       ========================================================================== */
+
+    /* Chris (True Yellow) */
+    .hue-chris { border-top: 4px solid #FFCC00; }
+    .hue-chris .team-analysis-title { color: #FFD60A; }
+    .hue-chris .team-record-badge { color: #FFD60A; border-color: #FFCC00; background: rgba(0, 0, 0, 0.7); }
+
+    /* Jeff (Purple) */
+    .hue-jeff { border-top: 4px solid #AF52DE; }
+    .hue-jeff .team-analysis-title { color: #BF5AF2; }
+    .hue-jeff .team-record-badge { color: #BF5AF2; border-color: #AF52DE; background: rgba(0, 0, 0, 0.7); }
+
+    /* Jon (Gray / Steel) */
+    .hue-jon { border-top: 4px solid #8E8E93; }
+    .hue-jon .team-analysis-title { color: #AEAEB2; }
+    .hue-jon .team-record-badge { color: #AEAEB2; border-color: #8E8E93; background: rgba(0, 0, 0, 0.7); }
+
+    /* Karolyn (Blue) */
+    .hue-karolyn { border-top: 4px solid #007AFF; }
+    .hue-karolyn .team-analysis-title { color: #5AC8FA; }
+    .hue-karolyn .team-record-badge { color: #5AC8FA; border-color: #007AFF; background: rgba(0, 0, 0, 0.7); }
+
+    /* Abi (Pink) */
+    .hue-abi { border-top: 4px solid #FF2D55; }
+    .hue-abi .team-analysis-title { color: #FF375F; }
+    .hue-abi .team-record-badge { color: #FF375F; border-color: #FF2D55; background: rgba(0, 0, 0, 0.7); }
+
+    /* Ross (Green) */
+    .hue-ross { border-top: 4px solid #34C759; }
+    .hue-ross .team-analysis-title { color: #32D74B; }
+    .hue-ross .team-record-badge { color: #32D74B; border-color: #34C759; background: rgba(0, 0, 0, 0.7); }
+
+    /* Dan (Orange) */
+    .hue-dan { border-top: 4px solid #FF9500; }
+    .hue-dan .team-analysis-title { color: #FF9F0A; }
+    .hue-dan .team-record-badge { color: #FF9F0A; border-color: #FF9500; background: rgba(0, 0, 0, 0.7); }
+
+    /* Brad (Indigo / Dark Blue) */
+    .hue-brad { border-top: 4px solid #5856D6; }
+    .hue-brad .team-analysis-title { color: #5E5CE6; }
+    .hue-brad .team-record-badge { color: #5E5CE6; border-color: #5856D6; background: rgba(0, 0, 0, 0.7); }
+
+    /* Cody (Brown / Tan) */
+    .hue-cody { border-top: 4px solid #A2845E; }
+    .hue-cody .team-analysis-title { color: #C8A276; }
+    .hue-cody .team-record-badge { color: #C8A276; border-color: #A2845E; background: rgba(0, 0, 0, 0.7); }
+
+    /* Rob (Red) */
+    .hue-rob { border-top: 4px solid #FF3B30; }
+    .hue-rob .team-analysis-title { color: #FF6B65; }
+    .hue-rob .team-record-badge { color: #FF6B65; border-color: #FF3B30; background: rgba(0, 0, 0, 0.7); }
+
+    /* Luke (Mint Green / Lime) */
+    .hue-luke { border-top: 4px solid #30D158; }
+    .hue-luke .team-analysis-title { color: #34C759; }
+    .hue-luke .team-record-badge { color: #34C759; border-color: #30D158; background: rgba(0, 0, 0, 0.7); }
+
+    /* Nick (Cyan / Light Blue) */
+    .hue-nick { border-top: 4px solid #32ADE6; }
+    .hue-nick .team-analysis-title { color: #64D2FF; }
+    .hue-nick .team-record-badge { color: #64D2FF; border-color: #32ADE6; background: rgba(0, 0, 0, 0.7); }
+</style>
+</head>
+<body>
+
+<h2 class="week-title">Week 12</h2>
+<div class="week-subtitle">What I Am Thankful For</div>
+
+<!-- Top Description Card (Ready for your Week 12 intro description) -->
+<div class="weekly-overview-card">
+    <p class="copy-text">
+        Add your Week 12 description here.
+    </p>
+</div>
+
+<!-- Team Breakdown Cards Grid -->
+<div class="team-analysis-grid">
+
+    <!-- 1. Luke -->
+    <div class="team-analysis-card hue-luke">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Luke: Brett Mahomes</div>
+                <span class="team-record-badge">Record: 6-5</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for my ability to look past my dislike of Caleb Williams when I drafted him. I am also thankful for all of you being in this league and putting up with my nonsense.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Dan -->
+    <div class="team-analysis-card hue-dan">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Dan: Squirtle Squad</div>
+                <span class="team-record-badge">Record: 4-7</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Dan drafting Bucky Irving so that I don't need to watch the player I should have kept on an actual good team. I am also thankful for him commiserating with me after the embarrassment of a season for UofM this year, specifically the OSU game yesterday.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Rob -->
+    <div class="team-analysis-card hue-rob">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Rob: Little Chocolate Donuts.</div>
+                <span class="team-record-badge">Record: 7-4</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Rob because he has had all season to find some halfway decent receivers and has yet to do it. I am also thankful for Rob because this guy would just crawl around as Pikachu when we would play Smash Bros. and it always made us laugh.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Cody -->
+    <div class="team-analysis-card hue-cody">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Cody: West Canaan Coyotes</div>
+                <span class="team-record-badge">Record: 3-8</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Cody because he has kept Blake Corum on his bench even though he has become one of the best RBs in the league for fantasy football. I am also thankful for him always seeing the humor when I pulled pranks on him and never threatening me with violence over very small pranks.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Chris -->
+    <div class="team-analysis-card hue-chris">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Chris: Chris's Crazy Team</div>
+                <span class="team-record-badge">Record: 1-10</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Chris because of his loyalty to Jadarian Price all season even though he has been trash. I am also thankful for him remaining my friend even after the lake house incident between his sister and me.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Ross -->
+    <div class="team-analysis-card hue-ross">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Ross: R's Remarkable Team</div>
+                <span class="team-record-badge">Record: 6-5</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Ross because he rejected my trade offer for Tuten, who immediately got hurt and will miss multiple weeks. I am also thankful that he showed up to soccer to make me feel better about what kind of shape I am in.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Nick -->
+    <div class="team-analysis-card hue-nick">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Nick: Taylor's Cardigan</div>
+                <span class="team-record-badge">Record: 7-4</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Nick seemingly never starting the right RB combo and always leaving points on his bench. I am also thankful for him being around both times I was thrown out of bars and neither time did he leave the bar with me. It was more fun without him anyways.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Brad -->
+    <div class="team-analysis-card hue-brad">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Brad: Hampton Inn</div>
+                <span class="team-record-badge">Record: 8-3</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Brad because he didn't pick up K9's handcuff and Emmett has kept my season afloat. I am also thankful for Brad because he still stays in contact with me, unlike his wife who I knew first.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Jeff -->
+    <div class="team-analysis-card hue-jeff">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Jeff: Smo's Squad</div>
+                <span class="team-record-badge">Record: 11-0</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Jeff already rostering Chris Rodriguez so that the other teams I am trying to catch for the last couple of playoff spots couldn't pick him up. I am also thankful that Jeff befriended Cody at Federal-Mogul so that the two biggest losers at the company at least had each other.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Jon -->
+    <div class="team-analysis-card hue-jon">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Jon: Used 2001 Honda Civic</div>
+                <span class="team-record-badge">Record: 2-9</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Jon because he drafted AJ Brown before I could. I am also thankful for him because he keeps our friend Tisha in line… to an extent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. Karolyn -->
+    <div class="team-analysis-card hue-karolyn">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Karolyn: Not Scott's Brother</div>
+                <span class="team-record-badge">Record: 9-2</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Karolyn because she drafted JK Dobbins and let Tony Pollard fall to me. I am also thankful that she allowed her boyfriend to move to Michigan because she is more fun when he is around.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. Abi -->
+    <div class="team-analysis-card hue-abi">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Abi: Hamp Stamp</div>
+                <span class="team-record-badge">Record: 2-9</span>
+            </div>
+            <div class="copy-section">
+                <p class="copy-text">I am thankful for Abi being in my division and giving me a couple of free wins. I am also thankful for her convincing the Wagner's into getting a dog so that now my dogs have some other dog friends, even if they make my dogs like tiny dogs.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
