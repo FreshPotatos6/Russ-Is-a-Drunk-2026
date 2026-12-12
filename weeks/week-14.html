@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14 - Playoff &amp; #1 Pick Primer</title>
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --card-radius: 14px;
+        --chiefs-red: #E31837;
+        --chiefs-gold: #FFB81C;
+        --text-main: #f3f4f6;
+        --text-dim: #9ca3af;
+        --accent-color: #FFB81C;
+    }
+
+    html {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-color: transparent;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0.45rem;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+        body {
+            padding: 1.5rem;
+        }
+    }
+
+    .week-title {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        margin: 0 0 0.2rem 0;
+        color: #ffffff;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px var(--chiefs-red);
+        word-break: break-word;
+        text-align: left;
+    }
+
+    .week-subtitle {
+        color: var(--chiefs-gold);
+        font-size: clamp(0.88rem, 3vw, 1.05rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--chiefs-red);
+        padding-bottom: 0.6rem;
+        text-align: left;
+    }
+
+    @media (min-width: 640px) {
+        .week-subtitle {
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Top Intro / Description Card */
+    .weekly-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.88rem, 2.6vw, 0.95rem);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, rgba(227, 24, 55, 0.15) 0%, rgba(255, 184, 28, 0.08) 100%), rgba(10, 10, 14, 0.95);
+        padding: 0.95rem;
+        border-radius: var(--card-radius);
+        border-left: 5px solid var(--chiefs-gold);
+        border-top: 1px solid rgba(255, 184, 28, 0.3);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .weekly-overview-card {
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Section Header & Group Overview */
+    .primer-section {
+        margin-bottom: 2.25rem;
+    }
+
+    .section-header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.45rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .section-title {
+        margin: 0;
+        font-size: clamp(1.2rem, 4.8vw, 1.55rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+    }
+
+    .section-title-playoffs {
+        color: var(--chiefs-gold);
+    }
+
+    .section-title-tank {
+        color: #ff6b65;
+    }
+
+    .section-badge {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--text-main);
+        white-space: nowrap;
+    }
+
+    .group-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.86rem, 2.5vw, 0.94rem);
+        line-height: 1.58;
+        margin-bottom: 1.15rem;
+        background: rgba(16, 15, 22, 0.94);
+        padding: 0.85rem 0.95rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-left: 4px solid var(--chiefs-gold);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .group-overview-tank {
+        border-left-color: var(--chiefs-red);
+    }
+
+    .legend-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.85rem;
+        margin-top: 0.65rem;
+        padding-top: 0.6rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.75rem;
+        color: var(--text-dim);
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-weight: 700;
+    }
+
+    .legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        display: inline-block;
+    }
+
+    .swatch-green { background: #32D74B; box-shadow: 0 0 6px rgba(50, 215, 75, 0.55); }
+    .swatch-yellow { background: #FFD60A; box-shadow: 0 0 6px rgba(255, 214, 10, 0.5); }
+    .swatch-red { background: #FF453A; box-shadow: 0 0 6px rgba(255, 69, 58, 0.5); }
+
+    /* Team Breakdown Cards Grid */
+    .team-analysis-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-grid {
+            gap: 1.5rem;
+        }
+    }
+
+    /* Distinct Textured Dark Card Background */
+    .team-analysis-card {
+        background-color: #121017;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(26, 20, 32, 0.95) 0%, rgba(10, 8, 14, 0.98) 100%);
+        background-size: 16px 16px, 100% 100%;
+        border-radius: var(--card-radius);
+        padding: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+        position: relative;
+        overflow: hidden;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-card {
+            padding: 1.25rem;
+        }
+    }
+
+    .team-content-body {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .team-title-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .team-analysis-title {
+        font-size: clamp(0.98rem, 4vw, 1.35rem);
+        font-weight: 900;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        text-align: left;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .team-record-badge {
+        font-size: 0.76rem;
+        font-weight: 800;
+        padding: 0.24rem 0.6rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+        .team-record-badge {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.65rem;
+        }
+    }
+
+    /* 2-0 / 1-1 / 0-2 Color-Coded Scenario Pills */
+    .scenario-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .scenario-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.42rem 0.5rem;
+        border-radius: 8px;
+        font-weight: 900;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    .scenario-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        flex-shrink: 0;
+    }
+
+    .status-green {
+        background: rgba(50, 215, 75, 0.16);
+        border-color: rgba(50, 215, 75, 0.55);
+        color: #6ee787;
+    }
+    .status-green .scenario-dot {
+        background: #32D74B;
+        box-shadow: 0 0 8px rgba(50, 215, 75, 0.8);
+    }
+
+    .status-yellow {
+        background: rgba(255, 214, 10, 0.15);
+        border-color: rgba(255, 214, 10, 0.55);
+        color: #ffe259;
+    }
+    .status-yellow .scenario-dot {
+        background: #FFD60A;
+        box-shadow: 0 0 8px rgba(255, 214, 10, 0.75);
+    }
+
+    .status-red {
+        background: rgba(255, 69, 58, 0.16);
+        border-color: rgba(255, 69, 58, 0.55);
+        color: #ff857d;
+    }
+    .status-red .scenario-dot {
+        background: #FF453A;
+        box-shadow: 0 0 8px rgba(255, 69, 58, 0.8);
+    }
+
+    /* Overview Callout & Copy Stack */
+    .team-overview-callout {
+        font-size: clamp(0.86rem, 2.5vw, 0.94rem);
+        font-weight: 700;
+        line-height: 1.5;
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 3px solid var(--accent-color);
+        padding: 0.6rem 0.75rem;
+        border-radius: 6px;
+        margin-bottom: 0.75rem;
+    }
+
+    .copy-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .copy-section {
+        line-height: 1.58;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.75rem 0.85rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .copy-section {
+            padding: 0.95rem 1rem;
+            border-radius: 10px;
+        }
+    }
+
+    .copy-label {
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.3rem;
+    }
+
+    .label-pro {
+        color: #6ee787;
+    }
+
+    .label-con {
+        color: #ff857d;
+    }
+
+    .copy-text {
+        color: var(--text-main);
+        font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+        margin: 0;
+    }
+
+    /* ==========================================================================
+       AMONG US 12-COLOR DISTINCT PALETTE
+       ========================================================================== */
+
+    /* Chris (True Yellow) */
+    .hue-chris { --accent-color: #FFD60A; border-top: 4px solid #FFCC00; }
+    .hue-chris .team-analysis-title { color: #FFD60A; }
+    .hue-chris .team-record-badge { color: #FFD60A; border-color: #FFCC00; background: rgba(0, 0, 0, 0.7); }
+
+    /* Jeff (Purple) */
+    .hue-jeff { --accent-color: #BF5AF2; border-top: 4px solid #AF52DE; }
+    .hue-jeff .team-analysis-title { color: #BF5AF2; }
+    .hue-jeff .team-record-badge { color: #BF5AF2; border-color: #AF52DE; background: rgba(0, 0, 0, 0.7); }
+
+    /* Jon (Gray / Steel) */
+    .hue-jon { --accent-color: #AEAEB2; border-top: 4px solid #8E8E93; }
+    .hue-jon .team-analysis-title { color: #AEAEB2; }
+    .hue-jon .team-record-badge { color: #AEAEB2; border-color: #8E8E93; background: rgba(0, 0, 0, 0.7); }
+
+    /* Karolyn (Blue) */
+    .hue-karolyn { --accent-color: #5AC8FA; border-top: 4px solid #007AFF; }
+    .hue-karolyn .team-analysis-title { color: #5AC8FA; }
+    .hue-karolyn .team-record-badge { color: #5AC8FA; border-color: #007AFF; background: rgba(0, 0, 0, 0.7); }
+
+    /* Abi (Pink) */
+    .hue-abi { --accent-color: #FF375F; border-top: 4px solid #FF2D55; }
+    .hue-abi .team-analysis-title { color: #FF375F; }
+    .hue-abi .team-record-badge { color: #FF375F; border-color: #FF2D55; background: rgba(0, 0, 0, 0.7); }
+
+    /* Ross (Green) */
+    .hue-ross { --accent-color: #32D74B; border-top: 4px solid #34C759; }
+    .hue-ross .team-analysis-title { color: #32D74B; }
+    .hue-ross .team-record-badge { color: #32D74B; border-color: #34C759; background: rgba(0, 0, 0, 0.7); }
+
+    /* Dan (Orange) */
+    .hue-dan { --accent-color: #FF9F0A; border-top: 4px solid #FF9500; }
+    .hue-dan .team-analysis-title { color: #FF9F0A; }
+    .hue-dan .team-record-badge { color: #FF9F0A; border-color: #FF9500; background: rgba(0, 0, 0, 0.7); }
+
+    /* Brad (Indigo / Dark Blue) */
+    .hue-brad { --accent-color: #5E5CE6; border-top: 4px solid #5856D6; }
+    .hue-brad .team-analysis-title { color: #5E5CE6; }
+    .hue-brad .team-record-badge { color: #5E5CE6; border-color: #5856D6; background: rgba(0, 0, 0, 0.7); }
+
+    /* Cody (Brown / Tan) */
+    .hue-cody { --accent-color: #C8A276; border-top: 4px solid #A2845E; }
+    .hue-cody .team-analysis-title { color: #C8A276; }
+    .hue-cody .team-record-badge { color: #C8A276; border-color: #A2845E; background: rgba(0, 0, 0, 0.7); }
+
+    /* Rob (Red) */
+    .hue-rob { --accent-color: #FF6B65; border-top: 4px solid #FF3B30; }
+    .hue-rob .team-analysis-title { color: #FF6B65; }
+    .hue-rob .team-record-badge { color: #FF6B65; border-color: #FF3B30; background: rgba(0, 0, 0, 0.7); }
+
+    /* Luke (Mint Green / Lime) */
+    .hue-luke { --accent-color: #34C759; border-top: 4px solid #30D158; }
+    .hue-luke .team-analysis-title { color: #34C759; }
+    .hue-luke .team-record-badge { color: #34C759; border-color: #30D158; background: rgba(0, 0, 0, 0.7); }
+
+    /* Nick (Cyan / Light Blue) */
+    .hue-nick { --accent-color: #64D2FF; border-top: 4px solid #32ADE6; }
+    .hue-nick .team-analysis-title { color: #64D2FF; }
+    .hue-nick .team-record-badge { color: #64D2FF; border-color: #32ADE6; background: rgba(0, 0, 0, 0.7); }
+</style>
+</head>
+<body>
+
+<h2 class="week-title">Week 14</h2>
+<div class="week-subtitle">Playoff &amp; #1 Pick Primer</div>
+
+<!-- Overall Intro Card -->
+<div class="weekly-overview-card">
+    <p class="copy-text">
+        Alright guys we have two weeks until the playoffs and 8 teams still have a chance at the title while 4 teams have been eliminated. So this week I wanted to give an overview of how each team that is in the hunt can make the playoffs and why they deserve it or don&#x27;t deserve it. For the bottom four I wanted to give them a race to the bottom and show their chances to land the top pick in next year&#x27;s draft. Hopefully things get cleared up a little bit this week or else I am going to have an absolutely nightmare of a time scheduling next week.
+    </p>
+</div>
+
+<!-- SECTION 1: TOP 8 (PLAYOFF HUNT) -->
+<section class="primer-section">
+    <div class="section-header-bar">
+        <h3 class="section-title section-title-playoffs">The Playoff Hunt</h3>
+        <span class="section-badge">Top 8 Teams • 4 Spots</span>
+    </div>
+
+    <div class="group-overview-card">
+        <p class="copy-text">
+            With 8 teams still in the hunt we are set for a wild ending. Only Jeff has clinched so far so here is what everyone needs to do to reach the playoffs:
+        </p>
+        <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch swatch-green"></span> Locked / Safe</span>
+            <span class="legend-item"><span class="legend-swatch swatch-yellow"></span> In The Mix / Needs Help</span>
+            <span class="legend-item"><span class="legend-swatch swatch-red"></span> Eliminated / Longshot</span>
+        </div>
+    </div>
+
+    <div class="team-analysis-grid">
+    <!-- 1. Jeff -->
+    <div class="team-analysis-card hue-jeff">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Jeff: Smo&#x27;s Squad</div>
+                <span class="team-record-badge">Record: 13-0</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Jeff is the only team to clinch a playoff spot so far this season.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Jeff has not lost a game all season, which I guess means he deserves a spot in the playoffs. His roster is healthy and loaded with talent plus he has scored over 200 more points than anyone else in the league.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">Jeff has not dealt with a single ounce of adversity this year. In an absolutely bonkers finding; Jeff has lost a combined one week to injuries to starters this entire season. That is it, 1! He is still rostering 10 of his top 12 picks. Truly extraordinary, and I don&#x27;t think it is right to have someone go through an entire season without some disappointment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Karolyn -->
+    <div class="team-analysis-card hue-karolyn">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Karolyn: Not Scott&#x27;s Brother</div>
+                <span class="team-record-badge">Record: 10-3</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Karolyn has a 99.99% chance of making the playoffs, but anything is possible.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Karolyn has been locked into 2nd place for weeks now and for a while was the highest scoring team in the league. Her draft was excellent with all of her first 4 picks being absolute studs.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">Karolyn has not done much fix problems on her team. Her team was dominant early in the season but the last month or so has seen her just scraping by. Limping into the playoffs is never a good look.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Brad -->
+    <div class="team-analysis-card hue-brad">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Brad: Hampton Inn</div>
+                <span class="team-record-badge">Record: 9-4</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Brad is one of only 3 teams that fully controls his own destiny and always seems to find a way to win low scoring games.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Brad has been one of the top 4 teams in the league almost the entire season and spent the early part of the season as a contender for the best team. Having a healthy CeeDee Lamb and Kenneth Walker gives him a chance against anyone.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">On paper Brad does not deserve the playoffs, he is 7th in the league in points scored and he has not beaten a team that scored over 80 points since week 4. He has truly been a schedule merchant.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Ross -->
+    <div class="team-analysis-card hue-ross">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Ross: R&#x27;s Remarkable Team</div>
+                <span class="team-record-badge">Record: 8-5</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Ross is currently in the playoffs, but his Points scored differential is razor thin.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Ross has a plethora of RBs, you could argue he has 5 of the top 20 RBs in the league. Also, he has the league MVP as his QB, plus he has two WRs that can lead the league in scoring on any given week. Plus nobody in the playoff hunt has a worse +/-.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">Basically everything good about his team is also bad. He may have 5 top 20 RBs but 0 top 10. His WRs may have high ceiling but they are incredibly inconcsistent and can easily score under 5. Purdy has kept him alive but can he really keep playing this well?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Rob -->
+    <div class="team-analysis-card hue-rob">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Rob: Little Chocolate Donuts.</div>
+                <span class="team-record-badge">Record: 8-5</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Rob is tied for the last playoff spot. He doesn&#x27;t need to be perfect, just 10.5 points better than Ross the rest of the way.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Rob&#x27;s roster has encountered issues throughout the year but Rob refuses to quit and has consistently made waiver wire pickups and trades to fix his team. On top of that he seems to always play the perfect lineup each week.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">He only has one player that truly scares opponents and his QB situation is dire. Also, how can roster that is starting Chris Godwin and Caleb Douglas really be a playoff team? I just can&#x27;t stomach it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Nick -->
+    <div class="team-analysis-card hue-nick">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Nick: Taylor&#x27;s Cardigan</div>
+                <span class="team-record-badge">Record: 8-5</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Nick is tied for the last playoff spot, but he sits 22 points back of Ross so he has some work left to do.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Nick is another team loaded at RB with 6 RBs on his roster that are startable plus he has two major breakout candidate WRs on his bench giving him possibly the best depth in the league. On top of that a healthy Brock Bowers is an absolute game changer.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">Nick&#x27;s season has been kept afloat by beating up on the worst division in the league, when playing outside the division he is 4-4. He has only beat one team above him in the standings and that was when Brad put up under 70 points. If you can&#x27;t beat anybody why should you make the playoffs?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Luke -->
+    <div class="team-analysis-card hue-luke">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Luke: Brett Mahomes</div>
+                <span class="team-record-badge">Record: 7-6</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                I am one game back of the playoffs, but my points scored gives me the tiebreaker if I catch them.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">I have the 3rd most points scored in the league with 150 more points scored than the 4th highest scoring team. A team with 3 top 10 WRs and 2 top 10 RBs should be a playoff team. Plus I am the commissoner which really should be worth a couple of bonus wins.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">Having to leapfrog three teams in just two weeks is a tall task. The biggest issue is that I constantly leave high scoring players on my bench instead of in my lineup. There&#x27;s no way a team can make the playoffs with those poor decision making skills.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Dan -->
+    <div class="team-analysis-card hue-dan">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Dan: Squirtle Squad</div>
+                <span class="team-record-badge">Record: 6-7</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Dan is barely holding on, he needs to be perfect and he needs to put up a ridiculous amount of points over the next two weeks.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">Why They Deserve It</div>
+                    <p class="copy-text">Dan actually has a very solid team that just led the entire league in points scored last week. If he had been playing healthy players all season he may have already locked up a playoff spot.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Don't</div>
+                    <p class="copy-text">This clown has been playing guys on bye and guys on IR. Nobody wants to see a team make the postseason when it doesn&#x27;t even feel like they are trying, plus drafting Josh Allen so early should not be rewarded with how bad he has been this year.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+<!-- SECTION 2: BOTTOM 4 (#1 PICK RACE) -->
+<section class="primer-section">
+    <div class="section-header-bar">
+        <h3 class="section-title section-title-tank">Race For The #1 Pick</h3>
+        <span class="section-badge">Bottom 4 Teams • Top Pick</span>
+    </div>
+
+    <div class="group-overview-card group-overview-tank">
+        <p class="copy-text">
+            We know these teams will be the bottom 4, but who has a chance to have the worst record? And if we held a tournament for the top pick who would win out of these 4?
+        </p>
+        <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch swatch-green"></span> Locks Up #1 Pick</span>
+            <span class="legend-item"><span class="legend-swatch swatch-yellow"></span> Contender / Tiebreaker</span>
+            <span class="legend-item"><span class="legend-swatch swatch-red"></span> Out Of #1 Running</span>
+        </div>
+    </div>
+
+    <div class="team-analysis-grid">
+    <!-- 9. Cody -->
+    <div class="team-analysis-card hue-cody">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Cody: West Canaan Coyotes</div>
+                <span class="team-record-badge">Record: 3-10</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Cody has a really solid roster that can beat any team in the league.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">The Case For #1</div>
+                    <p class="copy-text">Cody&#x27;s team seems unlucky to already be out of playoff contention which means he is clearly the best of the bottom four teams. However, he has lost 7 straight games for a reason and unless he figures that out he will just keep losing.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Might Miss Out</div>
+                    <p class="copy-text">Cody was unlucky to only have 3 wins so far, but it is turning into skill issue when you notice that he currently has 4 of his top 5 players his bench. Either he wants to lose on purpose this week or he truly believes that Monongai is better than Taylor, Henry, and Corum.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Jon -->
+    <div class="team-analysis-card hue-jon">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Jon: Used 2001 Honda Civic</div>
+                <span class="team-record-badge">Record: 3-10</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Jon&#x27;s team has been locked into the bottom of the league all season without ever being the actual bottom.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">The Case For #1</div>
+                    <p class="copy-text">Jon has been having much better results lately, including beating Cody last week. With his team seemingly getting healthy it is more than possible that he is the best of the bottom four.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Might Miss Out</div>
+                    <p class="copy-text">Jon&#x27;s team has ben incapable of winning games this season for a reason outside of injuries. His team maybe healthy now, but does that mean they are actually good? Tucker Kraft and Chase Brown have not been good all year, I doubt that changes now.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. Abi -->
+    <div class="team-analysis-card hue-abi">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Abi: Hamp Stamp</div>
+                <span class="team-record-badge">Record: 2-11</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-red">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                Her team is a disaster and has completely fallen apart, but  can they put it together to grab the #1 pick?
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">The Case For #1</div>
+                    <p class="copy-text">Travis Etienne and Mike Evans are finally healthy and both look great, maybe they can turn Abi&#x27;s team around. On top of that Sam Darnold has an easy schedule up ahead so it is possible her team isn&#x27;t as bad as they have seemed.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Might Miss Out</div>
+                    <p class="copy-text">Abi has no RB depth and she may have the worst TE in the league. I am not an expert but that does not sound like a winning recipe to me. Losing 6 of her top 7 draft picks may be too much to overcome.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. Chris -->
+    <div class="team-analysis-card hue-chris">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">Chris: Chris&#x27;s Crazy Team</div>
+                <span class="team-record-badge">Record: 1-12</span>
+            </div>
+
+            <div class="scenario-strip">
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">2-0</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-yellow">
+                    <span class="scenario-rec">1-1</span>
+                    <span class="scenario-dot"></span>
+                </div>
+                <div class="scenario-item status-green">
+                    <span class="scenario-rec">0-2</span>
+                    <span class="scenario-dot"></span>
+                </div>
+            </div>
+
+            <div class="team-overview-callout">
+                The Eagles have some life now which means so does Chris… if he every plays Saquon again.
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <div class="copy-label label-pro">The Case For #1</div>
+                    <p class="copy-text">Chris has a chance to do the unthinkable - go start to finish in last place. He ended 2025 in last and he has not relinquished the position since. No team has ever had the top pick in back to back seasons, Chris has earned the right to change that.</p>
+                </div>
+                <div class="copy-section">
+                    <div class="copy-label label-con">Why They Might Miss Out</div>
+                    <p class="copy-text">Injuries ruined Chris&#x27; season, but his players are starting to get healthy and it doesn&#x27;t feel like an easy win when you play him anymore. Sure it would be funny if Chris went back to back with the top pick, but it also feels a little bit selfish of him.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</section>
+
+</body>
+</html>
+```[cite: 13]
