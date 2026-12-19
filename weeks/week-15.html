@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 15 - Naughty or Nice List</title>
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --card-radius: 14px;
+        --chiefs-red: #E31837;
+        --chiefs-gold: #FFB81C;
+        --nice-green: #32D74B;
+        --nice-green-dark: #34C759;
+        --naughty-red: #FF453A;
+        --naughty-red-dark: #FF3B30;
+        --text-main: #f3f4f6;
+        --text-dim: #9ca3af;
+    }
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-color: transparent;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0.45rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 640px) {
+        body {
+            padding: 1.5rem;
+        }
+    }
+
+    .week-title {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        margin: 0 0 0.2rem 0;
+        color: #ffffff;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px var(--chiefs-red);
+        word-break: break-word;
+        text-align: left;
+    }
+
+    .week-subtitle {
+        color: var(--chiefs-gold);
+        font-size: clamp(0.88rem, 3vw, 1.05rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--chiefs-red);
+        padding-bottom: 0.6rem;
+        text-align: left;
+    }
+
+    @media (min-width: 640px) {
+        .week-subtitle {
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Top Overview Card */
+    .weekly-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.88rem, 2.6vw, 0.95rem);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, rgba(227, 24, 55, 0.14) 0%, rgba(50, 215, 75, 0.09) 100%), rgba(10, 10, 14, 0.95);
+        padding: 0.95rem;
+        border-radius: var(--card-radius);
+        border-left: 5px solid var(--chiefs-gold);
+        border-top: 1px solid rgba(255, 184, 28, 0.3);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .weekly-overview-card {
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+    }
+
+    /* Team Breakdown Cards Grid */
+    .team-analysis-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-grid {
+            gap: 1.5rem;
+        }
+    }
+
+    /* Distinct Textured Dark Card Background */
+    .team-analysis-card {
+        background-color: #121017;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(26, 20, 32, 0.95) 0%, rgba(10, 8, 14, 0.98) 100%);
+        background-size: 16px 16px, 100% 100%;
+        border-radius: var(--card-radius);
+        padding: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+        position: relative;
+        overflow: hidden;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+        .team-analysis-card {
+            padding: 1.25rem;
+        }
+    }
+
+    .team-content-body {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .team-title-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .team-analysis-title {
+        font-size: clamp(0.98rem, 4vw, 1.35rem);
+        font-weight: 900;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        text-align: left;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .team-record-badge {
+        font-size: 0.76rem;
+        font-weight: 800;
+        padding: 0.24rem 0.6rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+        .team-record-badge {
+            font-size: 0.85rem;
+            padding: 0.25rem 0.65rem;
+        }
+    }
+
+    /* Naughty / Nice Status Pill */
+    .status-badge-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .list-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.34rem 0.75rem;
+        border-radius: 999px;
+        font-weight: 900;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .status-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        flex-shrink: 0;
+    }
+
+    .status-green {
+        background: #32D74B;
+        box-shadow: 0 0 8px rgba(50, 215, 75, 0.85);
+    }
+
+    .status-red {
+        background: #FF453A;
+        box-shadow: 0 0 8px rgba(255, 69, 58, 0.85);
+    }
+
+    .badge-nice {
+        background: rgba(50, 215, 75, 0.16);
+        border-color: rgba(50, 215, 75, 0.55);
+        color: #6ee787;
+    }
+
+    .badge-naughty {
+        background: rgba(255, 69, 58, 0.16);
+        border-color: rgba(255, 69, 58, 0.55);
+        color: #ff857d;
+    }
+
+    /* Copy Stack */
+    .copy-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .copy-section {
+        line-height: 1.58;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.75rem 0.85rem;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .copy-section {
+            padding: 0.95rem 1rem;
+            border-radius: 10px;
+        }
+    }
+
+    .copy-text {
+        color: var(--text-main);
+        font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+        margin: 0;
+    }
+
+    /* Naughty (Red) & Nice (Green) Card Themes */
+    .card-nice {
+        border-top: 4px solid #34C759;
+        background-image:
+            radial-gradient(rgba(50, 215, 75, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(16, 36, 22, 0.95) 0%, rgba(10, 12, 12, 0.98) 100%);
+    }
+    .card-nice .team-analysis-title { color: #32D74B; }
+    .card-nice .team-record-badge { color: #6ee787; border-color: rgba(50, 215, 75, 0.55); background: rgba(0, 0, 0, 0.7); }
+
+    .card-naughty {
+        border-top: 4px solid #FF3B30;
+        background-image:
+            radial-gradient(rgba(255, 69, 58, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(40, 16, 18, 0.95) 0%, rgba(12, 8, 10, 0.98) 100%);
+    }
+    .card-naughty .team-analysis-title { color: #FF6B65; }
+    .card-naughty .team-record-badge { color: #ff857d; border-color: rgba(255, 69, 58, 0.55); background: rgba(0, 0, 0, 0.7); }
+
+    /* Mobile-first responsiveness enhancements */
+    @media (max-width: 420px) {
+        .team-title-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.35rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h2 class="week-title">Naughty or Nice List</h2>
+<div class="week-subtitle">Who&#x27;s Getting Gifts &amp; Who&#x27;s Getting Coal</div>
+
+<div class="weekly-overview-card">
+    <p class="copy-text">
+        Here we are guys the final week of the regular season! Everyone knows what is at stake and everyone knows what they need to do. This week I didn&#x27;t want to focus on the football season so instead I focused on the holiday season. I split the league down the middle based on if each team/owner would be on Santa&#x27;s nice list or his naughty list, 6 nice and 6 naught. Please ignore any hypocrisy you may see with my own team.
+    </p>
+</div>
+
+<div class="team-analysis-grid">
+    <!-- 1. Jeff: Smo&#x27;s Squad -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#1 &bull; Jeff: Smo&#x27;s Squad</div>
+                <span class="team-record-badge">Record: 13-1</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Jeff is on the nice list and honestly it is quite annoying. He is dominating this season  with high class players like Jahmyr Gibbs who somehow has swag yet it never comes off as arrogant. Despite his success he isn&#x27;t rubbing it in our face. Read the room Jeff, we want to hate you and you aren&#x27;t making it easy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Karolyn: Not Scott&#x27;s Brother -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#2 &bull; Karolyn: Not Scott&#x27;s Brother</div>
+                <span class="team-record-badge">Record: 11-3</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Karolyn is on the naughty list. You might look at her roster and wonder why, most of her team are stand up guys. The one flaw is JK Dobbins who just flat out quit on the Broncos. But the real reason? Her and Kathryn keep getting into little tiffs, and who pays for it at home? Me.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Rob: Little Chocolate Donuts. -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#3 &bull; Rob: Little Chocolate Donuts.</div>
+                <span class="team-record-badge">Record: 9-5</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Rob is on the nice list, and he might be at the top of the list. His team is full of good guys, specifically Matt Stafford (but not his wife), that I would want to hang out with. Rob also has contagious optimism, except about the Red Wings. And even though he has Taylor Swift&#x27;s husband on his team he has never once asked to meet her.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Ross: R&#x27;s Remarkable Team -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#4 &bull; Ross: R&#x27;s Remarkable Team</div>
+                <span class="team-record-badge">Record: 9-5</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Ross is on the nice list, he has high caliber guys like Brock Purdy who may be the NFL&#x27;s ultimate nice guy and he is winning games honestly. The best part? My soccer team needed a sub and he came through. Now he did hurt both of his legs and is now out for a few months but it&#x27;s the thought that counts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Brad: Hampton Inn -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#5 &bull; Brad: Hampton Inn</div>
+                <span class="team-record-badge">Record: 9-5</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Brad is on the naughty list because he obviously has some kind of deal with the devil. Since week 4 he is 5-1 when scoring under 100 points.  I haven&#x27;t met Santa, but I am quite sure he frowns on that. Plus, I have not seen Brad in years and it is obviously his fault and not mine.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Luke: Brett Mahomes -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#6 &bull; Luke: Brett Mahomes</div>
+                <span class="team-record-badge">Record: 8-6</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">I am obviously on the nice list because I am such a nice guy. You might look at my roster and think &quot;But Luke you&#x27;ve rostered Josh Jacobs all season who has multiple domestic assault charges against him&quot;. This is true, but I am just rostering him to rehabilitate him and help him turn his life around. Remember, when others roster bad people it is because they are bad. When I do it? It is because I am trying to help.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Nick: Taylor&#x27;s Cardigan -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#7 &bull; Nick: Taylor&#x27;s Cardigan</div>
+                <span class="team-record-badge">Record: 8-6</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Nick is on the nice list and it really is not close. Nick became a new father this year and apparently is a great Dad and his team is filled with high quality dudes including Pat Mahomes who is a saint. I know Jenna will be disappointed to see him on the nice list because she prefers him naughty.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Dan: Squirtle Squad -->
+    <div class="team-analysis-card card-nice">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#8 &bull; Dan: Squirtle Squad</div>
+                <span class="team-record-badge">Record: 7-7</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-nice">
+                    <span class="status-dot status-green"></span>
+                    Nice List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Dan is on the nice list because his roster is full of nice guys and if you don&#x27;t feel bad for Bucky Irving then you don&#x27;t have a heart. On top of that Dan had his 4th child this year and his patience with his kids and UM&#x27;s awful season makes it obvious he is on the nice list.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Jon: Used 2001 Honda Civic -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#9 &bull; Jon: Used 2001 Honda Civic</div>
+                <span class="team-record-badge">Record: 4-10</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Jon is deeply entrenched on the naughty list his roster consisted of a porn addicted kicker, multiple WRs that got suspended this year, and a QB in Kyler Murray who just bothers me. Plus, he has not paid his league fees in 2 years.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Cody: West Canaan Coyotes -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#10 &bull; Cody: West Canaan Coyotes</div>
+                <span class="team-record-badge">Record: 3-11</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Cody is on the naughty list and it isn&#x27;t even close. Not only did he skip out on the draft and refuse to see me this year but also he picked up Tyreek Hill in the middle of his millionth domestic assault case and held him for 3 weeks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. Abi: Hamp Stamp -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#11 &bull; Abi: Hamp Stamp</div>
+                <span class="team-record-badge">Record: 2-12</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Abi is on the naughty list and it comes as no surprise, everyone with a &quot;Hamp Stamp&quot; is naughty. Her roster doesn&#x27;t help either; Rashee Rice went back to jail this year, DK Metcalf is a punk, and Puka Nacua is a walking lawsuit. Also, Abi bought a new house this year and the day they moved in a huge storm came through so obviously she did something naughty enough to upset Zeus.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. Chris: Chris&#x27;s Crazy Team -->
+    <div class="team-analysis-card card-naughty">
+        <div class="team-content-body">
+            <div class="team-title-row">
+                <div class="team-analysis-title">#12 &bull; Chris: Chris&#x27;s Crazy Team</div>
+                <span class="team-record-badge">Record: 1-13</span>
+            </div>
+
+            <div class="status-badge-row">
+                <span class="list-status-pill badge-naughty">
+                    <span class="status-dot status-red"></span>
+                    Naughty List
+                </span>
+            </div>
+
+            <div class="copy-stack">
+                <div class="copy-section">
+                    <p class="copy-text">Chris is on the naughty list, but just barely. His team has refused to play for him and they say it is because of the awful working conditions he makes them operate under. On top that he skipped the draft for a different draft! Plus, he cut Matt Gay solely due to his last name.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
