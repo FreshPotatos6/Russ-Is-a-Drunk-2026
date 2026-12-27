@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 16 - Playoff Matchups</title>
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --card-radius: 14px;
+        --chiefs-red: #E31837;
+        --chiefs-gold: #FFB81C;
+        --champ-gold: #FFB81C;
+        --pick-red: #FF453A;
+        --text-main: #f3f4f6;
+        --text-dim: #9ca3af;
+    }
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-color: transparent;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0.45rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 640px) {
+        body {
+            padding: 1.5rem;
+        }
+    }
+
+    .week-title {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        margin: 0 0 0.2rem 0;
+        color: #ffffff;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px var(--chiefs-red);
+        word-break: break-word;
+        text-align: left;
+    }
+
+    .week-subtitle {
+        color: var(--chiefs-gold);
+        font-size: clamp(0.88rem, 3vw, 1.05rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--chiefs-red);
+        padding-bottom: 0.6rem;
+        text-align: left;
+    }
+
+    @media (min-width: 640px) {
+        .week-subtitle {
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Top Overview Card */
+    .weekly-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.88rem, 2.6vw, 0.95rem);
+        line-height: 1.6;
+        margin-bottom: 1.75rem;
+        background: linear-gradient(135deg, rgba(227, 24, 55, 0.14) 0%, rgba(255, 184, 28, 0.09) 100%), rgba(10, 10, 14, 0.95);
+        padding: 0.95rem;
+        border-radius: var(--card-radius);
+        border-left: 5px solid var(--chiefs-gold);
+        border-top: 1px solid rgba(255, 184, 28, 0.3);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .weekly-overview-card {
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 2rem;
+        }
+    }
+
+    .bracket-section {
+        margin-bottom: 2rem;
+    }
+
+    .bracket-heading {
+        font-size: clamp(1.1rem, 3.8vw, 1.4rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 0.85rem 0;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bracket-champ-heading {
+        color: var(--champ-gold);
+        border-bottom-color: rgba(255, 184, 28, 0.45);
+    }
+
+    .bracket-pick-heading {
+        color: #FF6B65;
+        border-bottom-color: rgba(255, 69, 58, 0.45);
+    }
+
+    .matchup-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    /* Matchup Card: stacked on mobile, 3-column one-line on desktop */
+    .matchup-card {
+        background-color: #121017;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(26, 20, 32, 0.95) 0%, rgba(10, 8, 14, 0.98) 100%);
+        background-size: 16px 16px, 100% 100%;
+        border-radius: var(--card-radius);
+        padding: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        align-items: stretch;
+        overflow: hidden;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    @media (min-width: 820px) {
+        .matchup-card {
+            grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.6fr) minmax(200px, 1fr);
+            gap: 1.25rem;
+            padding: 1.25rem;
+        }
+    }
+
+    .matchup-card.bracket-champ {
+        border-top: 4px solid var(--champ-gold);
+        background-image:
+            radial-gradient(rgba(255, 184, 28, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(32, 26, 16, 0.95) 0%, rgba(12, 10, 14, 0.98) 100%);
+    }
+
+    .matchup-card.bracket-pick {
+        border-top: 4px solid var(--pick-red);
+        background-image:
+            radial-gradient(rgba(255, 69, 58, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(40, 16, 18, 0.95) 0%, rgba(12, 8, 10, 0.98) 100%);
+    }
+
+    .team-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        min-width: 0;
+    }
+
+    .team-header {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .team-right .team-header {
+        align-items: flex-start;
+    }
+
+    @media (min-width: 820px) {
+        .team-right .team-header {
+            align-items: flex-end;
+            text-align: right;
+        }
+    }
+
+    .team-seed {
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+    }
+
+    .team-name {
+        font-size: clamp(0.98rem, 2.5vw, 1.15rem);
+        font-weight: 900;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        word-break: break-word;
+    }
+
+    .bracket-champ .team-name {
+        color: #ffd466;
+    }
+
+    .bracket-pick .team-name {
+        color: #ff857d;
+    }
+
+    .team-record-badge {
+        display: inline-block;
+        width: fit-content;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 0.22rem 0.55rem;
+        border-radius: 6px;
+        white-space: nowrap;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+    }
+
+    .stats-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .stats-heading {
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-dim);
+            text-align: center;
+    }
+
+    @media (min-width: 820px) {
+    }
+
+    .team-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.35rem;
+    }
+
+    .stat-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        padding: 0.4rem 0.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.15rem;
+    }
+
+    .stat-label {
+        font-size: 0.64rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-dim);
+    }
+
+    .stat-val {
+        font-size: 0.92rem;
+        font-weight: 900;
+        color: #ffffff;
+    }
+
+    .matchup-middle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.6rem;
+        background: rgba(0, 0, 0, 0.28);
+        padding: 0.85rem 1rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        min-width: 0;
+    }
+
+    .vs-badge {
+        align-self: center;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #0b0b0e;
+        background: var(--chiefs-gold);
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+    }
+
+    .bracket-pick .vs-badge {
+        background: #FF453A;
+        color: #ffffff;
+    }
+
+    .copy-text {
+        color: var(--text-main);
+        font-size: clamp(0.88rem, 2.2vw, 0.95rem);
+        line-height: 1.58;
+        margin: 0;
+    }
+</style>
+</head>
+<body>
+
+<h2 class="week-title">Week 16 &bull; Playoffs</h2>
+<div class="week-subtitle">Championship &amp; 1st Overall Pick Matchups</div>
+
+<div class="weekly-overview-card">
+    <p class="copy-text">
+        <!-- Add your Week 16 intro description here -->
+    </p>
+</div>
+
+    <section class="bracket-section">
+        <h3 class="bracket-heading bracket-champ-heading">Championship Playoffs</h3>
+        <div class="matchup-grid">
+        <div class="matchup-card bracket-champ">
+            <div class="team-col team-left">
+                <div class="team-header">
+                    <div class="team-seed">#1 Seed</div>
+                    <div class="team-name">Jeff: Smo&#x27;s Squad</div>
+                    <span class="team-record-badge">Record: 14-1</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">7</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">7</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="matchup-middle">
+                <div class="vs-badge">VS</div>
+                <p class="copy-text">Jeff had the best drafted team and I had the worst drafted team. Every player in Jeff&#x27;s starting lineup was either kept or drafted in the top 10 rounds, which is crazy. Me? I have 2 guys starting that fit that criteria. Interestingly enough Jeff finished 1st in points scored and I finished 2nd. We might be opposites in terms of roster construction but it should be a fun matchup that will most likely come down to the Monday night game</p>
+            </div>
+            <div class="team-col team-right">
+                <div class="team-header">
+                    <div class="team-seed">#4 Seed</div>
+                    <div class="team-name">Luke: Brett Mahomes</div>
+                    <span class="team-record-badge">Record: 9-6</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">2</span>
+                        </div>
+                    <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">2</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">3</span>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="matchup-card bracket-champ">
+            <div class="team-col team-left">
+                <div class="team-header">
+                    <div class="team-seed">#2 Seed</div>
+                    <div class="team-name">Karolyn: Not Scott&#x27;s Brother</div>
+                    <span class="team-record-badge">Record: 11-4</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">7</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">7</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="matchup-middle">
+                <div class="vs-badge">VS</div>
+                <p class="copy-text">Karolyn has had the 2nd best drafted team this season and has leaned heavily on her stars, with St. Brown, JSN, Cook, and McBride being her first 4 round picks and by far her most important players. Rob has the 3rd worst drafted team this year and his success has been due to shrewd roster decisions and his wins have been due to his depth. This matchup will tell us what is more important; depth or stars.</p>
+            </div>
+            <div class="team-col team-right">
+                <div class="team-header">
+                    <div class="team-seed">#3 Seed</div>
+                    <div class="team-name">Rob: Little Chocolate Donuts.</div>
+                    <span class="team-record-badge">Record: 10-5</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">2</span>
+                        </div>
+                    <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <section class="bracket-section">
+        <h3 class="bracket-heading bracket-pick-heading">1st Overall Pick Playoffs</h3>
+        <div class="matchup-grid">
+        <div class="matchup-card bracket-pick">
+            <div class="team-col team-left">
+                <div class="team-header">
+                    <div class="team-seed">#9 Seed</div>
+                    <div class="team-name">Jon: Used 2001 Honda Civic</div>
+                    <span class="team-record-badge">Record: 5-10</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">3</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">3</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="matchup-middle">
+                <div class="vs-badge">VS</div>
+                <p class="copy-text">Jon had the 2nd worse draft in the league this year but has finally turned it around and won 3 games in a row including being the only team to beat Jeff in the regular season. Chris had a good draft… well a good draft by comparison of how his team turned out. Chris is looking to be the first team to get back-to-back first overall picks while Jon is trying to salvage his season by setting himself up for success next year.</p>
+            </div>
+            <div class="team-col team-right">
+                <div class="team-header">
+                    <div class="team-seed">#12 Seed</div>
+                    <div class="team-name">Chris: Chris&#x27;s Crazy Team</div>
+                    <span class="team-record-badge">Record: 1-14</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                    <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">6</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">7</span>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="matchup-card bracket-pick">
+            <div class="team-col team-left">
+                <div class="team-header">
+                    <div class="team-seed">#10 Seed</div>
+                    <div class="team-name">Cody: West Canaan Coyotes</div>
+                    <span class="team-record-badge">Record: 4-11</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">6</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">6</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="matchup-middle">
+                <div class="vs-badge">VS</div>
+                <p class="copy-text">Cody had an incredible draft and he really should be praised for his picks. He is matched up with Abi who had an awful draft. Cody had the 3rd best draft and Abi had the 3rd worst. Cody is actually in the top half of points scored so it would be a boon for him to get the top pick. Abi&#x27;s team needs to top pick quite a bit more to kick start her rebuild next year. Will her team rise to the challenge or will Cody&#x27;s team show why he outscored her by 300 points this year.</p>
+            </div>
+            <div class="team-col team-right">
+                <div class="team-header">
+                    <div class="team-seed">#11 Seed</div>
+                    <div class="team-name">Abi: Hamp Stamp</div>
+                    <span class="team-record-badge">Record: 2-13</span>
+                </div>
+                <div class="stats-block">
+                    <div class="stats-heading">Starters by round</div>
+                    <div class="team-stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Top 5</span>
+                            <span class="stat-val">2</span>
+                        </div>
+                    <div class="stat-box">
+                            <span class="stat-label">Top 10</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">All</span>
+                            <span class="stat-val">4</span>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+</body>
+</html>
