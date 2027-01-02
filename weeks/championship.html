@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Championship Week - Playoff Matchups</title>
+<style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    :root {
+        --card-radius: 14px;
+        --chiefs-red: #E31837;
+        --chiefs-gold: #FFB81C;
+        --champ-gold: #FFB81C;
+        --bronze-color: #CD7F32;
+        --pick-red: #FF453A;
+        --text-main: #f3f4f6;
+        --text-dim: #9ca3af;
+    }
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-color: transparent;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0.45rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 640px) {
+        body {
+            padding: 1.5rem;
+        }
+    }
+
+    .week-title {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+        margin: 0 0 0.2rem 0;
+        color: #ffffff;
+        font-weight: 900;
+        text-transform: uppercase;
+        text-shadow: 2px 2px 0px var(--chiefs-red);
+        word-break: break-word;
+        text-align: left;
+    }
+
+    .week-subtitle {
+        color: var(--chiefs-gold);
+        font-size: clamp(0.88rem, 3vw, 1.05rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 1.25rem;
+        border-bottom: 3px solid var(--chiefs-red);
+        padding-bottom: 0.6rem;
+        text-align: left;
+    }
+
+    @media (min-width: 640px) {
+        .week-subtitle {
+            margin-bottom: 2rem;
+        }
+    }
+
+    /* Top Overview Card */
+    .weekly-overview-card {
+        color: #e2e8f0;
+        font-size: clamp(0.88rem, 2.6vw, 0.95rem);
+        line-height: 1.6;
+        margin-bottom: 1.75rem;
+        background: linear-gradient(135deg, rgba(227, 24, 55, 0.14) 0%, rgba(255, 184, 28, 0.09) 100%), rgba(10, 10, 14, 0.95);
+        padding: 0.95rem;
+        border-radius: var(--card-radius);
+        border-left: 5px solid var(--chiefs-gold);
+        border-top: 1px solid rgba(255, 184, 28, 0.3);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+        .weekly-overview-card {
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 2rem;
+        }
+    }
+
+    .bracket-section {
+        margin-bottom: 2rem;
+    }
+
+    .bracket-heading {
+        font-size: clamp(1.1rem, 3.8vw, 1.4rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 0.85rem 0;
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bracket-champ-heading {
+        color: var(--champ-gold);
+        border-bottom-color: rgba(255, 184, 28, 0.45);
+    }
+
+    .bracket-bronze-heading {
+        color: #E09F62;
+        border-bottom-color: rgba(205, 127, 50, 0.5);
+    }
+
+    .bracket-pick-heading {
+        color: #FF6B65;
+        border-bottom-color: rgba(255, 69, 58, 0.45);
+    }
+
+    .matchup-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    /* Single-column Matchup Card: Header (Team 1 vs. Team 2) on top, write-up underneath */
+    .matchup-card {
+        background-color: #121017;
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(26, 20, 32, 0.95) 0%, rgba(10, 8, 14, 0.98) 100%);
+        background-size: 16px 16px, 100% 100%;
+        border-radius: var(--card-radius);
+        padding: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        overflow: hidden;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+        .matchup-card {
+            padding: 1.25rem;
+            gap: 1rem;
+        }
+    }
+
+    .matchup-card.bracket-champ {
+        border-top: 4px solid var(--champ-gold);
+        background-image:
+            radial-gradient(rgba(255, 184, 28, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(32, 26, 16, 0.95) 0%, rgba(12, 10, 14, 0.98) 100%);
+    }
+
+    .matchup-card.bracket-bronze {
+        border-top: 4px solid var(--bronze-color);
+        background-image:
+            radial-gradient(rgba(205, 127, 50, 0.06) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(34, 23, 15, 0.95) 0%, rgba(12, 10, 10, 0.98) 100%);
+    }
+
+    .matchup-card.bracket-pick {
+        border-top: 4px solid var(--pick-red);
+        background-image:
+            radial-gradient(rgba(255, 69, 58, 0.05) 1px, transparent 1px),
+            linear-gradient(135deg, rgba(40, 16, 18, 0.95) 0%, rgba(12, 8, 10, 0.98) 100%);
+    }
+
+    .matchup-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem 0.75rem;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: center;
+    }
+
+    .team-name {
+        font-size: clamp(0.98rem, 2.8vw, 1.2rem);
+        font-weight: 900;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+    }
+
+    .bracket-champ .team-name { color: #ffd466; }
+    .bracket-bronze .team-name { color: #e8b07b; }
+    .bracket-pick .team-name { color: #ff857d; }
+
+    .vs-label {
+        font-size: 0.75rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0b0b0e;
+        background: var(--chiefs-gold);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        flex-shrink: 0;
+    }
+
+    .bracket-bronze .vs-label {
+        background: var(--bronze-color);
+        color: #ffffff;
+    }
+
+    .bracket-pick .vs-label {
+        background: #FF453A;
+        color: #ffffff;
+    }
+
+    .matchup-body {
+        background: rgba(0, 0, 0, 0.28);
+        padding: 0.85rem 1rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .copy-text {
+        color: var(--text-main);
+        font-size: clamp(0.88rem, 2.2vw, 0.95rem);
+        line-height: 1.58;
+        margin: 0;
+    }
+</style>
+</head>
+<body>
+
+<h2 class="week-title">Championship Week</h2>
+<div class="week-subtitle">Title, Bronze Medal &amp; 1st Overall Pick</div>
+
+<div class="weekly-overview-card">
+    <p class="copy-text">
+        It is championship week and almost nobody cares because we aren&#x27;t playing for the championship. Do you know what is worse than not playing in the championship game? Having to write this weekly update about a game you have been eliminated from. Anyways, This week I have listed the three matchups that have any merit whatsoever. I wanted to imagine the best non-fantasy football related matchup for the teams. I spent a solid 30 seconds thinking about each matchup so there is no way there is a better option. Good luck in the final week everyone!
+    </p>
+</div>
+
+    <section class="bracket-section">
+        <h3 class="bracket-heading bracket-champ-heading">Championship</h3>
+        <div class="matchup-grid">
+            <div class="matchup-card bracket-champ">
+                <div class="matchup-header">
+                    <span class="team-name">Jeff: Smo&#x27;s Squad</span>
+                    <span class="vs-label">vs.</span>
+                    <span class="team-name">Rob: Little Chocolate Donuts.</span>
+                </div>
+                <div class="matchup-body">
+                    <p class="copy-text">Jeff has dominated all season and Rob made the playoffs by winning his last regular season game by .3 points, so they have had very different paths. The last two seasons have seen two OG teams in this league win their first championship, that trend points to Rob winning, but Jeff&#x27;s loaded roster mixed with Rob&#x27;s best player being hurt points to Jeff winning his second championship. Jeff and Rob are the two oldes members of this league so the best way to determine the champion this year would be to do a trivia competition based only on the 1990&#x27;s... hopefully you guys have watched 12 Monkeys lately because there will be a question on it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bracket-section">
+        <h3 class="bracket-heading bracket-bronze-heading">Bronze Medal</h3>
+        <div class="matchup-grid">
+            <div class="matchup-card bracket-bronze">
+                <div class="matchup-header">
+                    <span class="team-name">Karolyn: Not Scott&#x27;s Brother</span>
+                    <span class="vs-label">vs.</span>
+                    <span class="team-name">Luke: Brett Mahomes</span>
+                </div>
+                <div class="matchup-body">
+                    <p class="copy-text">Karoly making the playoffs in just her second season was a huge success and I started off 1-4 so making the playoffs after that was a huge success for me too. Both of us losing in the first round however was not a success and playing for 3rd always feels bad. I am trying to get back into playing ping pong so I would like to see us do that so I can crush Karolyn, but I guess I should keep it fair. In a fair event I would say that we should see which one of us can go the longest only being nice to one another. No insults. No sarcasm. No mocking. Just geniune kindness. It won&#x27;t last more than 30 minutes. Karolyn&#x27;s sister (AKA my wife) said a better idea would be the famous game of &quot;Poop the Potato&quot; I do not know what that is and I am not going to ask.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bracket-section">
+        <h3 class="bracket-heading bracket-pick-heading">1st Pick</h3>
+        <div class="matchup-grid">
+            <div class="matchup-card bracket-pick">
+                <div class="matchup-header">
+                    <span class="team-name">Chris: Chris&#x27;s Crazy Team</span>
+                    <span class="vs-label">vs.</span>
+                    <span class="team-name">Cody: West Canaan Coyotes</span>
+                </div>
+                <div class="matchup-body">
+                    <p class="copy-text">We have Chris looking for back to back #1 overall picks and Cody looking to complete to process of destroying the beautiful roster I drafted for him. These guys were roomates in college and are each fathers now so there are a lot of options on the table. I would like to see them partake in a hot dog eating competition but all of their kids can also participate. Don&#x27;t worry, we will liquify the hot dogs for those not old enough to chew yet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
